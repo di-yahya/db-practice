@@ -14,6 +14,7 @@ class CarFleetManager {
     create_cars_table() {
         this.db.exec(`
             CREATE TABLE IF NOT EXISTS cars (
+                car_id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT,
                 year INTEGER,
                 mileage INTEGER
@@ -23,7 +24,7 @@ class CarFleetManager {
 
     insert_dummy_data() {
         this.db.exec(`
-            INSERT INTO cars
+            INSERT INTO cars (name, year, mileage)
             VALUES 
             ('Hyundai', 2009, 100000),
             ('Audi', 2011, 52500),
